@@ -1,0 +1,72 @@
+# Dependências do Composer
+application/vendor/
+!application/vendor/flowcore/
+application/composer.lock
+
+# Logs
+application/logs/*.log
+application/logs/*.txt
+*.log
+
+# Cache e temporários
+application/cache/
+application/tmp/
+temp/
+tmp/
+
+# Arquivos de IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema Operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Docker volumes e dados
+docker/mysql/data/
+docker/nginx/logs/
+docker/php/outputs/*
+docker/php/traces/*
+docker/php/pcov/integration/*
+docker/php/pcov/unit/*
+
+# PHPUnit
+application/.phpunit.result.cache
+phpunit.xml
+
+# Coverage reports
+coverage/
+clover.xml
+coverage.xml
+
+# Ferramentas de análise
+.php_cs.cache
+.phpstan.cache
+.phpmd.cache
+
+# Node.js (se houver)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Arquivos de backup
+*.bak
+*.backup
+*.old
+
+# Certificados sensíveis (manter apenas os de desenvolvimento)
+docker/nginx/certificates/*.key
+docker/nginx/certificates/*.crt
+!docker/nginx/certificates/cert.pem
+!docker/nginx/certificates/key.pem
+
+# Arquivos de dados sensíveis
+acesso_usuario.txt

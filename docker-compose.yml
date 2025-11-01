@@ -1,0 +1,64 @@
+services:
+  mysql:
+    container_name: mysql_server
+    image: zezinho2511/mysql
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_DATABASE=flowpay
+      - MYSQL_ROOT_PASSWORD=Jlbs25!!89
+    volumes:
+      - datas:/var/lib/mysql
+    networks:
+      - application-network
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: "4GB"
+  php:
+    container_name: php_server
+    image: zezinho2511/php-composer-required-extensions
+    restart: always
+    working_dir: /var/www
+    volumes:
+      - ./application:/var/www
+      - ./docker/php/php.ini:/usr/local/etc/php/php.ini
+    environment:
+      - COMPOSER_HOME=/composer
+      - COMPOSER_ALLOW_SUPERUSER=1
+    depends_on:
+      - mysql
+    networks:
+      - application-network
+    ports:
+      - "8080:9000"
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: "4GB"
+  nginx:
+    container_name: nginx_server
+    image: zezinho2511/nginx-two-ports
+    restart: always
+    ports:
+      - "8000:80"
+    volumes:
+      - ./application:/var/www
+      - ./docker/nginx/nginx.conf:/etc/nginx/conf.d/nginx.conf
+    networks:
+      - application-network
+    environment:
+      - PHP_STREAM=php_sever:9000
+    deploy:
+      resources:
+        limits:
+          cpus: "4.0"
+          memory: "4GB"
+volumes:
+  datas:
+networks:
+  application-network:
+    driver: bridge

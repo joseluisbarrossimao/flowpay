@@ -1,0 +1,3 @@
+docker exec mysql_server mysql -uroot -p"Jlbs25!!89" -e "SET GLOBAL time_zone = '-03:00';"
+docker cp d:\htdocs\php\project\teste_chapeco\application\database\init.sql mysql_server:/var/db/database.sql
+docker exec -i mysql_server sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --database="$MYSQL_DATABASE" < /var/db/database.sql'
